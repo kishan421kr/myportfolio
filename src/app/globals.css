@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: 11 14 20;
+  --color-ink-soft: 16 20 29;
+  --color-ink-border: 31 36 48;
+  --color-paper: 246 244 239;
+  --color-paper-muted: 232 230 225;
+}
+
+.light {
+  --color-ink: 246 244 239;
+  --color-ink-soft: 255 255 255;
+  --color-ink-border: 226 222 212;
+  --color-paper: 20 21 26;
+  --color-paper-muted: 42 43 48;
+}
+
+@layer base {
+  * {
+    @apply border-ink-border/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-paper font-body;
+  }
+
+  ::selection {
+    @apply bg-signal/40 text-paper;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6c5ce7;
+    outline-offset: 2px;
+  }
+
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+    a,
+    button {
+      cursor: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2430;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6c5ce7;
+}
