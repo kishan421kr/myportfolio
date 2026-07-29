@@ -10,6 +10,7 @@ import { ScrollToTop } from "@/components/effects/ScrollToTop";
 import { LoadingScreen } from "@/components/effects/LoadingScreen";
 import { ParticlesBackground } from "@/components/effects/ParticlesBackground";
 import { SITE_CONFIG } from "@/data/constants";
+import { Analytics } from "@vercel/analytics/next";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <ScrollToTop />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
