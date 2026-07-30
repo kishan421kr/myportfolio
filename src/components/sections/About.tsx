@@ -2,8 +2,11 @@ import { Reveal } from "@/components/effects/Reveal";
 import { Card } from "@/components/ui/card";
 import { EDUCATION, ACHIEVEMENTS, SITE_CONFIG } from "@/data/constants";
 import { GraduationCap, Trophy } from "lucide-react";
+import { getAboutData } from "@/actions/about";
 
-export function About() {
+export async function About() {
+  const aboutData = await getAboutData();
+  // console.log("[About Page] Data from my_portfolio.about:", aboutData[0]);
   return (
     <section className="py-24">
       <div className="container">
@@ -17,23 +20,39 @@ export function About() {
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <Reveal delay={0.05}>
             <div className="space-y-4 text-lg leading-relaxed text-slate-400">
-              <p>
-                I&apos;m {SITE_CONFIG.name}, a {SITE_CONFIG.title.toLowerCase()} who enjoys
-                turning ambiguous product ideas into fast, reliable software. My path started
-                with curiosity about how websites actually worked under the hood — that
-                curiosity turned into a career building production systems end to end.
-              </p>
-              <p>
-                Today I split my time between shipping features for a growing SaaS product,
-                mentoring junior developers, and building side projects that push me to learn
-                new corners of the stack. I care most about developer experience, performance
-                budgets, and code that&apos;s still easy to read a year later.
-              </p>
-              <p>
-                My goal over the next few years is to grow into a technical lead role where I
-                can shape architecture decisions while still writing code every day — and
-                eventually mentor a team of engineers building products people rely on daily.
-              </p>
+              {aboutData[0].description ? (
+                aboutData[0].description
+                  .split(".")
+                  .filter((paragraph) => paragraph.trim())
+                  .map((paragraph, index) => (
+                    <p key={index}>{paragraph.trim()}.</p>
+                  ))
+              ) : (
+                <>
+                  <p>
+                    I&apos;m {SITE_CONFIG.name}, a {SITE_CONFIG.title.toLowerCase()} who
+                    enjoys turning ambiguous product ideas into fast, reliable software. My
+                    path started with curiosity about how websites actually worked under the
+                    hood — that curiosity turned into a career building production systems
+                    end to end.
+                  </p>
+
+                  <p>
+                    Today I split my time between shipping features for a growing SaaS
+                    product, mentoring junior developers, and building side projects that
+                    push me to learn new corners of the stack. I care most about developer
+                    experience, performance budgets, and code that&apos;s still easy to read
+                    a year later.
+                  </p>
+
+                  <p>
+                    My goal over the next few years is to grow into a technical lead role
+                    where I can shape architecture decisions while still writing code every
+                    day — and eventually mentor a team of engineers building products people
+                    rely on daily.
+                  </p>
+                </>
+              )}
             </div>
           </Reveal>
 
